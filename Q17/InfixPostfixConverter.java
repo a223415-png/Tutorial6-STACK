@@ -14,7 +14,7 @@ public class InfixPostfixConverter {
     }
 
     static String toRPN(String infix) {
-        // the tutorial's sample uses a long dash (–), so treat it as minus
+      
         infix = infix.replace('\u2013', '-').replace('\u2014', '-');
 
         ArrayDeque<Character> stack = new ArrayDeque<>();
@@ -24,7 +24,7 @@ public class InfixPostfixConverter {
         while (i < infix.length()) {
             char ch = infix.charAt(i);
 
-            if (Character.isDigit(ch)) {                 // operand: read the whole number
+            if (Character.isDigit(ch)) {               
                 while (i < infix.length() && Character.isDigit(infix.charAt(i))) {
                     output.append(infix.charAt(i));
                     i++;
@@ -39,7 +39,7 @@ public class InfixPostfixConverter {
                 while (!stack.isEmpty() && stack.peek() != '(')
                     output.append(stack.pop()).append(' ');
                 if (!stack.isEmpty())
-                    stack.pop();                         // discard '('
+                    stack.pop();                        
             } else if (isOperator(ch)) {
                 while (!stack.isEmpty() && stack.peek() != '('
                         && precedence(stack.peek()) >= precedence(ch))
