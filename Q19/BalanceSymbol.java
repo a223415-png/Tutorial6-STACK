@@ -19,12 +19,11 @@ public class BalanceSymbol {
             char ch = input.charAt(i);
 
             if (ch == ';')
-                break;                                   // end of input
-
+                break;                               
             if (ch == '(' || ch == '[') {
                 stack.push(ch);                          // opening: push
             } else if (ch == ')' || ch == ']') {
-                if (stack.isEmpty()) {                   // nothing to match
+                if (stack.isEmpty()) {                  
                     balanced = false;
                     break;
                 }
@@ -36,10 +35,10 @@ public class BalanceSymbol {
                     break;
                 }
             }
-            // any other character is ignored
+           
         }
 
-        if (balanced && !stack.isEmpty())                // unclosed opening symbols
+        if (balanced && !stack.isEmpty())               
             balanced = false;
 
         System.out.println(balanced ? "Balance" : "Unbalance");
