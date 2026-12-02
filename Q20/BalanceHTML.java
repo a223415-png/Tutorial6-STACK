@@ -8,7 +8,7 @@ public class BalanceHTML {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        // read the HTML text (stop at an empty line)
+      
         StringBuilder text = new StringBuilder();
         while (sc.hasNextLine()) {
             String line = sc.nextLine();
@@ -17,7 +17,7 @@ public class BalanceHTML {
             text.append(line).append(" ");
         }
 
-        // finds <p> <b> <i> <u> and their closing tags
+        
         Pattern tag = Pattern.compile("<\\s*(/?)\\s*([pbiu])\\s*>", Pattern.CASE_INSENSITIVE);
         Matcher m = tag.matcher(text);
 
@@ -29,16 +29,16 @@ public class BalanceHTML {
             String name = m.group(2).toLowerCase();
 
             if (!closing) {
-                stack.push(name);                        // opening tag: push
+                stack.push(name);                       
             } else {
                 if (stack.isEmpty() || !stack.pop().equals(name)) {
-                    balanced = false;                    // closing tag does not match
+                    balanced = false;                   
                     break;
                 }
             }
         }
 
-        if (!stack.isEmpty())                            // some tags were never closed
+        if (!stack.isEmpty())                            
             balanced = false;
 
         System.out.println(balanced ? "Balance" : "Not balance");
