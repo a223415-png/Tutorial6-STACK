@@ -7,7 +7,6 @@ public class PostfixMachine {
         Scanner sc = new Scanner(System.in);
         String line = sc.nextLine();
 
-        // the expression must end with a semicolon
         if (!line.contains(";")) {
             System.out.println("ERROR: no END OF STRING in the expression");
             return;
@@ -19,12 +18,12 @@ public class PostfixMachine {
         try {
             for (String token : tokens) {
                 if (token.equals(";"))
-                    break;                               // stop reading
+                    break;                               
 
                 if (token.equals("+") || token.equals("-")
                         || token.equals("*") || token.equals("/")) {
-                    int operand2 = stack.pop();          // first popped = operand2
-                    int operand1 = stack.pop();          // next popped  = operand1
+                    int operand2 = stack.pop();         
+                    int operand1 = stack.pop();        
                     int result = 0;
 
                     switch (token) {
@@ -35,10 +34,10 @@ public class PostfixMachine {
                     }
                     stack.push(result);
                 } else {
-                    stack.push(Integer.parseInt(token)); // operand
+                    stack.push(Integer.parseInt(token)); 
                 }
             }
-            System.out.println(stack.pop());             // final answer
+            System.out.println(stack.pop());             
         } catch (ArithmeticException e) {
             System.out.println("ERROR: division by zero");
         } catch (Exception e) {
